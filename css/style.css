@@ -1,0 +1,67 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #22c55e;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background: var(--surface);
+}
+.logo { font-weight: 700; font-size: 1.25rem; }
+.menu-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+.main-nav { display: flex; gap: 1rem; }
+.main-nav a { padding: .25rem .5rem; border-radius: 6px; }
+.main-nav a.active { background: var(--accent); color: var(--bg); }
+
+main { flex: 1; width: min(1000px, 100%); margin: 0 auto; padding: 1rem; }
+.site-footer { text-align: center; padding: 1rem; color: var(--muted); font-size: .85rem; }
+
+.league-selector { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.league-selector button {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .4rem .75rem; border-radius: 999px; border: 1px solid var(--muted);
+  background: transparent; color: var(--text); cursor: pointer;
+}
+.league-selector button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.league-selector img { width: 20px; height: 20px; object-fit: contain; }
+
+.match-list { display: grid; gap: .75rem; list-style: none; }
+.match-card {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem;
+  background: var(--surface); padding: .75rem 1rem; border-radius: var(--radius);
+}
+.team { display: flex; align-items: center; gap: .5rem; }
+.team.away { justify-content: flex-end; text-align: right; }
+.team img { width: 28px; height: 28px; object-fit: contain; }
+.score { font-weight: 700; font-size: 1.2rem; text-align: center; }
+.minute { display: block; font-size: .75rem; color: var(--accent); }
+
+.loading, .empty, .error { color: var(--muted); padding: 1rem 0; }
+.error { color: #f87171; }
+
+@media (max-width: 600px) {
+  .menu-toggle { display: block; }
+  .main-nav { display: none; width: 100%; flex-direction: column; margin-top: .75rem; }
+  .main-nav.open { display: flex; }
+}
