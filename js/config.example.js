@@ -1,0 +1,1 @@
+export const API_FOOTBALL_KEY = 'YOUR_KEY_HERE';
