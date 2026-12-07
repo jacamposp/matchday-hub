@@ -39,14 +39,6 @@ a {
   font-weight: 700;
   font-size: 1.25rem;
 }
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: var(--text);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
 .main-nav {
   display: flex;
   gap: 1rem;
@@ -141,26 +133,36 @@ main {
 }
 
 .loading,
-.empty,
-.error {
+.state {
   color: var(--muted);
   padding: 1rem 0;
 }
-.error {
+.state--error {
   color: #f87171;
 }
 
+.bottom-nav {
+  display: none;
+}
+
 @media (max-width: 600px) {
-  .menu-toggle {
-    display: block;
-  }
   .main-nav {
     display: none;
-    width: 100%;
-    flex-direction: column;
-    margin-top: 0.75rem;
   }
-  .main-nav.open {
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
     display: flex;
+    justify-content: space-around;
+    padding: 0.5rem;
+    background: var(--surface);
+  }
+  .bottom-nav a {
+    padding: 0.5rem;
+    border-radius: 6px;
+  }
+  .bottom-nav a.active {
+    background: var(--accent);
+    color: var(--bg);
   }
 }

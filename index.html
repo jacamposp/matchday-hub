@@ -11,13 +11,13 @@
 <body>
   <header class="site-header">
     <a href="#/" class="logo">⚽ Matchday Hub</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button>
-    <nav id="main-nav" class="main-nav">
-      <a href="#/" data-route="home">Home</a>
-      <a href="#/fixtures" data-route="fixtures">Fixtures</a>
-      <a href="#/standings" data-route="standings">Standings</a>
-      <a href="#/favorites" data-route="favorites">Favorites</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#/">Home</a>
+      <a href="#/standings">Standings</a>
+      <a href="#/fixtures">Fixtures</a>
+      <a href="#/teams">Teams</a>
     </nav>
+    <div id="league-selector" class="league-selector"></div>
   </header>
 
   <main id="app" tabindex="-1">
@@ -25,7 +25,14 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Matchday Hub · Data: API-Football &amp; TheSportsDB</p>
+    <p>Matchday Hub · Data: API-Football &amp; TheSportsDB</p>
   </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile">
+    <a href="#/">Home</a>
+    <a href="#/standings">Standings</a>
+    <a href="#/fixtures">Fixtures</a>
+    <a href="#/teams">Teams</a>
+  </nav>
 </body>
 </html>
