@@ -208,6 +208,49 @@ main {
   background: #c62828;
 }
 
+/* Standings layout + top scorers */
+.standings-layout {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 900px) {
+  .standings-layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+.scorers-list {
+  list-style: none;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.scorer {
+  display: grid;
+  grid-template-columns: 1.5rem 40px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+}
+.scorer + .scorer {
+  border-top: 1px solid var(--bg);
+}
+.scorer__rank {
+  color: var(--muted);
+}
+.scorer__photo {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.scorer__info {
+  display: flex;
+  flex-direction: column;
+}
+.scorer__goals {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .bottom-nav {
   display: none;
 }

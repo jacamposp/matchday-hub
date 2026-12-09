@@ -44,3 +44,16 @@ export async function getStandings(leagueId) {
     const data = await apiFetch('standings', { league: leagueId, season: SEASON }, SEASON_CACHE_MS);
     return data[0]?.league?.standings?.[0] ?? [];
 }
+
+export async function getTopScorers(leagueId) {
+    const data = await apiFetch('players/topscorers', { league: leagueId, season: SEASON }, SEASON_CACHE_MS);
+    return data
+        .map(({ player, statistics: [stats] }) => ({
+            id: player.id,
+            name: player.name,
+            photo: player.photo,
+            team: stats.team,
+            goals: stats.goals.total ?? 0,
+        }))
+        .sort((a, b) => b.goals - a.goals);
+}

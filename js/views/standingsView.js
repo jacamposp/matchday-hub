@@ -1,4 +1,4 @@
-import { getStandings } from '../services/apiFootball.js';
+import { getStandings, getTopScorers } from '../services/apiFootball.js';
 import { currentLeague } from '../components/leagueSelector.js';
 import { SEASON } from '../data/leagues.js';
 import { loadingState, errorState, emptyState } from '../utils.js';
@@ -51,24 +51,62 @@ const standingsTable = (teams) => `
     </table>
   </div>`;
 
-export async function standingsView(root) {
-  root.innerHTML = `
-    <section class="standings">
-      <div class="section-header">
-        <h2>Standings</h2>
-        <p class="meta">Season ${SEASON}</p>
-      </div>
-      <div id="standings-content">${loadingState()}</div>
-    </section>`;
+const TOP_SCORERS_LIMIT = 10;
 
-  const content = root.querySelector('#standings-content');
+const scorerItem = (p, index) => `
+  <li class="scorer">
+    <span class="scorer__rank">${index + 1}</span>
+    <img src="${p.photo}" alt="" width="40" height="40" loading="lazy" class="scorer__photo">
+    <div class="scorer__info">
+      <strong>${p.name}</strong>
+      <a href="#/team/${p.team.id}" class="meta">${p.team.name}</a>
+    </div>
+    <span class="scorer__goals" aria-label="${p.goals} goals">${p.goals}</span>
+  </li>`;
 
+async function loadStandings(container) {
   try {
     const teams = await getStandings(currentLeague());
-    content.innerHTML = teams.length
+    container.innerHTML = teams.length
       ? standingsTable(teams)
       : emptyState('No standings available for this league.');
   } catch (err) {
-    content.innerHTML = errorState(err.message);
+    container.innerHTML = errorState(err.message);
   }
+}
+
+async function loadTopScorers(container) {
+  try {
+    const scorers = await getTopScorers(currentLeague());
+    container.innerHTML = scorers.length
+      ? `<ol class="scorers-list">${scorers.slice(0, TOP_SCORERS_LIMIT).map(scorerItem).join('')}</ol>`
+      : emptyState('No top scorers available for this league.');
+  } catch (err) {
+    container.innerHTML = errorState(err.message);
+  }
+}
+
+export async function standingsView(root) {
+  root.innerHTML = `
+    <div class="standings-layout">
+      <section class="standings">
+        <div class="section-header">
+          <h2>Standings</h2>
+          <p class="meta">Season ${SEASON}</p>
+        </div>
+        <div id="standings-content">${loadingState()}</div>
+      </section>
+      <aside class="top-scorers">
+        <div class="section-header">
+          <h2>Top scorers</h2>
+          <p class="meta">Season ${SEASON}</p>
+        </div>
+        <div id="scorers-content">${loadingState()}</div>
+      </aside>
+    </div>`;
+
+  await Promise.all([
+    loadStandings(root.querySelector('#standings-content')),
+    loadTopScorers(root.querySelector('#scorers-content')),
+  ]);
 }
