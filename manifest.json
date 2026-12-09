@@ -1,0 +1,15 @@
+{
+  "name": "Matchday Hub – Soccer Fixtures & Stats",
+  "short_name": "Matchday Hub",
+  "description": "Live scores, standings, fixtures and stats for Europe's top five soccer leagues.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f9f7",
+  "theme_color": "#1b5e20",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
