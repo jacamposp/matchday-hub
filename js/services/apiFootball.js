@@ -1,8 +1,11 @@
 import { API_FOOTBALL_KEY } from '../config.js';
 import { getCache, setCache, getRequestCount, incrementRequestCount } from './storage.js';
+import { SEASON } from '../data/leagues.js';
 
 const BASE_URL = 'https://v3.football.api-sports.io';
 export const DAILY_LIMIT = 100;
+
+const SEASON_CACHE_MS = 3 * 24 * 60 * 60 * 1000;
 
 async function apiFetch(endpoint, params = {}, maxAgeMs = 0) {
     const query = new URLSearchParams(params).toString();
@@ -35,4 +38,9 @@ async function apiFetch(endpoint, params = {}, maxAgeMs = 0) {
 export async function getLiveFixtures(leagueId) {
     const fixtures = await apiFetch('fixtures', { live: 'all' });
     return fixtures.filter((f) => f.league.id === leagueId);
+}
+
+export async function getStandings(leagueId) {
+    const data = await apiFetch('standings', { league: leagueId, season: SEASON }, SEASON_CACHE_MS);
+    return data[0]?.league?.standings?.[0] ?? [];
 }

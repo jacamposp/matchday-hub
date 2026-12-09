@@ -141,6 +141,73 @@ main {
   color: #f87171;
 }
 
+/* Standings */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.standings-table th,
+.standings-table td {
+  padding: 0.5rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.standings-table th:nth-child(2),
+.standings-table td:nth-child(2) {
+  text-align: left;
+}
+.standings-table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--surface);
+}
+.standings-table tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+.team-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.form {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+.badge {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+}
+.badge--W {
+  background: #2e7d32;
+}
+.badge--D {
+  background: #6b7280;
+}
+.badge--L {
+  background: #c62828;
+}
+
 .bottom-nav {
   display: none;
 }
