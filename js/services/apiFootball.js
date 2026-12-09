@@ -1,11 +1,13 @@
 import { API_FOOTBALL_KEY } from '../config.js';
-import { getCache, setCache, getRequestCount, incrementRequestCount } from './storage.js';
+import { getCache, setCache, getRequestCount, incrementRequestCount, setRequestCount } from './storage.js';
 import { SEASON } from '../data/leagues.js';
 
 const BASE_URL = 'https://v3.football.api-sports.io';
 export const DAILY_LIMIT = 100;
 
 const SEASON_CACHE_MS = 3 * 24 * 60 * 60 * 1000;
+
+const notify = (eventName) => window.dispatchEvent(new CustomEvent(eventName));
 
 async function apiFetch(endpoint, params = {}, maxAgeMs = 0) {
     const query = new URLSearchParams(params).toString();
@@ -14,13 +16,16 @@ async function apiFetch(endpoint, params = {}, maxAgeMs = 0) {
     const fresh = maxAgeMs ? getCache(cacheKey, maxAgeMs) : null;
     if (fresh) return fresh;
 
+
     if (getRequestCount() >= DAILY_LIMIT) {
+        notify('quotalimit');
         const stale = getCache(cacheKey);
         if (stale) return stale;
-        throw new Error('Daily request limit reached. Try again tomorrow.');
+        throw new Error('Daily request limit reached. New data will be available after midnight UTC.');
     }
 
     incrementRequestCount();
+    notify('requestcount');
     const res = await fetch(`${BASE_URL}/${endpoint}?${query}`, {
         headers: { 'x-apisports-key': API_FOOTBALL_KEY },
     });
@@ -28,6 +33,12 @@ async function apiFetch(endpoint, params = {}, maxAgeMs = 0) {
 
     const json = await res.json();
     if (Object.keys(json.errors ?? {}).length) {
+        if (json.errors.requests) {
+            setRequestCount(DAILY_LIMIT);
+            notify('quotalimit');
+            const stale = getCache(cacheKey);
+            if (stale) return stale;
+        }
         throw new Error(Object.values(json.errors).join(', '));
     }
 

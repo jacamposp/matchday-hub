@@ -27,6 +27,7 @@ export function getRequestCount() {
 }
 export const incrementRequestCount = () =>
   setItem('requestCount', { date: today(), count: getRequestCount() + 1 });
+export const setRequestCount = (count) => setItem('requestCount', { date: today(), count });
 
 export const getFavorites = () => getItem('favorites', []);
 

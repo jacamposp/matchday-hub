@@ -804,6 +804,20 @@ main:focus {
   padding: 0.5rem 0;
 }
 
+/* Daily request limit notice */
+.notice {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 1rem auto 0;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+.notice[hidden] {
+  display: none;
+}
+
 .bottom-nav {
   display: none;
 }
