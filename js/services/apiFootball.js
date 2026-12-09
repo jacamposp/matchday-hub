@@ -73,3 +73,8 @@ export async function getFixturesByDate(leagueId, date) {
     const fixtures = await apiFetch('fixtures', { league: leagueId, season: SEASON, date }, SEASON_CACHE_MS);
     return fixtures.sort(byKickoff);
 }
+
+export async function getFixture(fixtureId) {
+    const data = await apiFetch('fixtures', { id: fixtureId }, SEASON_CACHE_MS);
+    return data[0] ?? null;
+}

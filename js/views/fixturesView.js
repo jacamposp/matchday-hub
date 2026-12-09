@@ -2,14 +2,10 @@ import { getRounds, getFixturesByRound, getFixturesByDate } from '../services/ap
 import { currentLeague } from '../components/leagueSelector.js';
 import { SEASON } from '../data/leagues.js';
 import { getItem, setItem } from '../services/storage.js';
-import { loadingState, errorState, emptyState } from '../utils.js';
+import { loadingState, errorState, emptyState, roundLabel } from '../utils.js';
 
 const SEASON_START = '2024-08-01';
 const SEASON_END = '2025-06-01';
-
-
-const roundLabel = (round) =>
-  round.startsWith('Regular Season') ? `Matchday ${round.split(' - ').pop()}` : round;
 
 const formatDay = (iso) =>
   new Date(iso).toLocaleDateString('en-US', {
