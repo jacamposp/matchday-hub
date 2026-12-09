@@ -1,0 +1,125 @@
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.6);
+  }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.match-grid > *,
+.favorites-grid > *,
+.teams-grid > *,
+.squad-grid > *,
+.scorers-list > *,
+.fixture-list > *,
+.results-list > *,
+.event-list > *,
+.lineup,
+.match-header,
+.standings-table tbody tr {
+  animation: fade-up 0.3s ease-out backwards;
+}
+
+:is(.match-grid, .favorites-grid, .teams-grid, .squad-grid, .scorers-list, .fixture-list, .results-list, .event-list)
+  > :nth-child(2),
+.standings-table tbody tr:nth-child(2) {
+  animation-delay: 40ms;
+}
+:is(.match-grid, .favorites-grid, .teams-grid, .squad-grid, .scorers-list, .fixture-list, .results-list, .event-list)
+  > :nth-child(3),
+.standings-table tbody tr:nth-child(3) {
+  animation-delay: 80ms;
+}
+:is(.match-grid, .favorites-grid, .teams-grid, .squad-grid, .scorers-list, .fixture-list, .results-list, .event-list)
+  > :nth-child(4),
+.standings-table tbody tr:nth-child(4) {
+  animation-delay: 120ms;
+}
+:is(.match-grid, .favorites-grid, .teams-grid, .squad-grid, .scorers-list, .fixture-list, .results-list, .event-list)
+  > :nth-child(5),
+.standings-table tbody tr:nth-child(5) {
+  animation-delay: 160ms;
+}
+:is(.match-grid, .favorites-grid, .teams-grid, .squad-grid, .scorers-list, .fixture-list, .results-list, .event-list)
+  > :nth-child(n + 6),
+.standings-table tbody tr:nth-child(n + 6) {
+  animation-delay: 200ms;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+}
+
+.skeleton__line {
+  display: block;
+  height: 44px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, #eceff1 25%, #f8f9fa 50%, #eceff1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton__line:nth-child(odd) {
+  width: 85%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .live-dot,
+  .skeleton__line {
+    animation: none;
+  }
+
+  .team-card:hover,
+  .favorite-card:hover,
+  .match-card:hover,
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+}

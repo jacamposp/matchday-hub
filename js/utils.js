@@ -1,5 +1,8 @@
-export const loadingState = (text = 'Loading…') =>
-    `<p class="state state--loading" role="status">${text}</p>`;
+export const loadingState = (text = 'Loading…', lines = 4) => `
+    <div class="skeleton" role="status">
+        <span class="visually-hidden">${text}</span>
+        ${'<span class="skeleton__line" aria-hidden="true"></span>'.repeat(lines)}
+    </div>`;
 
 export const errorState = (message) =>
     `<p class="state state--error" role="alert">${message}</p>`;

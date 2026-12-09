@@ -14,7 +14,7 @@ const involves = (f, teamId) => f.teams.home.id === teamId || f.teams.away.id ==
 const matchCard = (f, isFavorite) => `
   <article class="match-card">
     <div class="match-card__top">
-      <span class="badge badge--live">${liveMinute(f)}</span>
+      <span class="badge badge--live"><span class="live-dot" aria-hidden="true"></span>${liveMinute(f)}</span>
       ${isFavorite ? '<span class="tag">★ Your team</span>' : ''}
     </div>
     <div class="team"><img src="${f.teams.home.logo}" alt="" width="24" height="24">${f.teams.home.name}<strong>${f.goals.home}</strong></div>
