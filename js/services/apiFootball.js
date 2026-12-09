@@ -78,3 +78,13 @@ export async function getFixture(fixtureId) {
     const data = await apiFetch('fixtures', { id: fixtureId }, SEASON_CACHE_MS);
     return data[0] ?? null;
 }
+
+export async function getTeam(teamId) {
+    const data = await apiFetch('teams', { id: teamId }, SEASON_CACHE_MS);
+    return data[0] ?? null;
+}
+
+export async function getSquad(teamId) {
+    const data = await apiFetch('players/squads', { team: teamId }, SEASON_CACHE_MS);
+    return data[0]?.players ?? [];
+}
