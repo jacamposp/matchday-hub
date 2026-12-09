@@ -27,3 +27,16 @@ export function getRequestCount() {
 }
 export const incrementRequestCount = () =>
   setItem('requestCount', { date: today(), count: getRequestCount() + 1 });
+
+export const getFavorites = () => getItem('favorites', []);
+
+export const isFavorite = (teamId) => getFavorites().some((t) => t.id === teamId);
+
+export function toggleFavorite(team) {
+  const favorites = getFavorites();
+  const updated = isFavorite(team.id)
+    ? favorites.filter((t) => t.id !== team.id)
+    : [...favorites, { id: team.id, name: team.name, logo: team.logo }];
+  setItem('favorites', updated);
+  return updated.some((t) => t.id === team.id);
+}

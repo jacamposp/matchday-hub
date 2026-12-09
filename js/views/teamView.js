@@ -1,6 +1,7 @@
 import { getTeam, getSquad } from '../services/apiFootball.js';
 import { getTeamImages } from '../services/sportsDb.js';
 import { currentLeague } from '../components/leagueSelector.js';
+import { isFavorite, toggleFavorite } from '../services/storage.js';
 import { loadingState, errorState, emptyState } from '../utils.js';
 
 // Squad sections in the order of the wireframe
@@ -30,6 +31,8 @@ const squadSection = (players) => {
   }).join('');
 };
 
+const favoriteLabel = (active) => (active ? '★ In favorites' : '☆ Add to favorites');
+
 const teamHeader = ({ team, venue }, images) => {
   const details = [team.country, venue?.name, team.founded && `Founded ${team.founded}`]
     .filter(Boolean)
@@ -45,6 +48,9 @@ const teamHeader = ({ team, venue }, images) => {
         <h2>${team.name}</h2>
         <p class="meta">${details}</p>
       </div>
+      <button type="button" class="btn favorite-btn" aria-pressed="${isFavorite(team.id)}">
+        ${favoriteLabel(isFavorite(team.id))}
+      </button>
     </div>`;
 };
 
@@ -82,6 +88,13 @@ export async function teamView(root, teamId) {
           ${squadSection(squad)}
         </section>
       </section>`;
+
+    const favoriteBtn = content.querySelector('.favorite-btn');
+    favoriteBtn.addEventListener('click', () => {
+      const active = toggleFavorite(teamData.team);
+      favoriteBtn.setAttribute('aria-pressed', String(active));
+      favoriteBtn.textContent = favoriteLabel(active);
+    });
   } catch (err) {
     content.innerHTML = errorState(err.message);
   }
