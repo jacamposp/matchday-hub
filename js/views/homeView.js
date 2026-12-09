@@ -1,7 +1,8 @@
-import { getLiveFixtures } from '../services/apiFootball.js';
+import { getLiveFixtures, getRounds, getFixturesByRound } from '../services/apiFootball.js';
 import { currentLeague } from '../components/leagueSelector.js';
 import { getFavorites } from '../services/storage.js';
-import { loadingState, errorState, emptyState, timeAgo } from '../utils.js';
+import { SEASON } from '../data/leagues.js';
+import { loadingState, errorState, emptyState, timeAgo, roundLabel } from '../utils.js';
 
 const REFRESH_MS = 5 * 60 * 1000;
 let timer = null;
@@ -68,23 +69,64 @@ async function loadLive({ list, meta, favorites }) {
   }
 }
 
+const resultRow = (f) => `
+  <li>
+    <a href="#/match/${f.fixture.id}" class="result-row">
+      <span class="result-row__team result-row__team--home">${f.teams.home.name}</span>
+      <span class="result-row__score">${f.goals.home ?? '-'} – ${f.goals.away ?? '-'}</span>
+      <span class="result-row__team">${f.teams.away.name}</span>
+    </a>
+  </li>`;
+
+async function loadLatestResults(container, meta) {
+  try {
+    const leagueId = currentLeague();
+    const rounds = await getRounds(leagueId);
+    const lastRound = rounds.at(-1);
+    if (!lastRound) {
+      container.innerHTML = emptyState('No results available for this league.');
+      return;
+    }
+
+    const fixtures = await getFixturesByRound(leagueId, lastRound);
+    meta.textContent = `${roundLabel(lastRound)} · Season ${SEASON}`;
+    container.innerHTML = fixtures.length
+      ? `<ul class="results-list">${fixtures.map(resultRow).join('')}</ul>
+         <a href="#/fixtures" class="see-all">See all results →</a>`
+      : emptyState('No results available for this league.');
+  } catch (err) {
+    container.innerHTML = errorState(err.message);
+  }
+}
+
 export async function homeView(root) {
   root.innerHTML = `
-    <section class="home-section">
-      <div class="section-header">
-        <h2>Your teams</h2>
-        <p class="meta">Saved on this device</p>
+    <div class="home-layout">
+      <div>
+        <section class="home-section">
+          <div class="section-header">
+            <h2>Your teams</h2>
+            <p class="meta">Saved on this device</p>
+          </div>
+          <div id="favorites"></div>
+        </section>
+        <section class="home-section live">
+          <div class="section-header">
+            <h2>Live now</h2>
+            <p class="meta" id="live-meta"></p>
+            <button type="button" id="refresh" class="btn">↻ Refresh</button>
+          </div>
+          <div id="live-list" class="match-grid"></div>
+        </section>
       </div>
-      <div id="favorites"></div>
-    </section>
-    <section class="home-section live">
-      <div class="section-header">
-        <h2>Live now</h2>
-        <p class="meta" id="live-meta"></p>
-        <button type="button" id="refresh" class="btn">↻ Refresh</button>
-      </div>
-      <div id="live-list" class="match-grid"></div>
-    </section>`;
+      <aside class="home-section">
+        <div class="section-header">
+          <h2>Latest results</h2>
+          <p class="meta" id="results-meta"></p>
+        </div>
+        <div id="latest-results">${loadingState()}</div>
+      </aside>
+    </div>`;
 
   const els = {
     list: root.querySelector('#live-list'),
@@ -101,5 +143,8 @@ export async function homeView(root) {
     if (document.visibilityState === 'visible' && onHome) loadLive(els);
   }, REFRESH_MS);
 
-  await loadLive(els);
+  await Promise.all([
+    loadLive(els),
+    loadLatestResults(root.querySelector('#latest-results'), root.querySelector('#results-meta')),
+  ]);
 }
