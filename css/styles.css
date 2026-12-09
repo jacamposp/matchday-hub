@@ -772,6 +772,35 @@ input[type='date']:focus {
   text-decoration: underline;
 }
 
+/* ---------- Accessibility ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 700;
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--shadow);
+}
+.skip-link:focus {
+  top: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+.fixture-row__details,
+.see-all,
+.back-link {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+
 .bottom-nav {
   display: none;
 }

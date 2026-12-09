@@ -32,6 +32,7 @@ const standingRow = (t) => `
 const standingsTable = (teams) => `
   <div class="table-wrapper">
     <table class="standings-table">
+      <caption class="visually-hidden">League table, season ${SEASON}</caption>
       <thead>
         <tr>
           <th scope="col">#</th>

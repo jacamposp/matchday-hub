@@ -7,6 +7,11 @@ import { fixturesView } from './views/fixturesView.js';
 import { matchView } from './views/matchView.js';
 import { teamView } from './views/teamView.js';
 
+document.querySelector('.skip-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.querySelector('#app').focus();
+});
+
 renderLeagueSelector(document.querySelector('#league-selector'));
 addRoute('/', homeView);
 addRoute('/standings', standingsView);
