@@ -57,3 +57,19 @@ export async function getTopScorers(leagueId) {
         }))
         .sort((a, b) => b.goals - a.goals);
 }
+
+export function getRounds(leagueId) {
+    return apiFetch('fixtures/rounds', { league: leagueId, season: SEASON }, SEASON_CACHE_MS);
+}
+
+const byKickoff = (a, b) => a.fixture.timestamp - b.fixture.timestamp;
+
+export async function getFixturesByRound(leagueId, round) {
+    const fixtures = await apiFetch('fixtures', { league: leagueId, season: SEASON, round }, SEASON_CACHE_MS);
+    return fixtures.sort(byKickoff);
+}
+
+export async function getFixturesByDate(leagueId, date) {
+    const fixtures = await apiFetch('fixtures', { league: leagueId, season: SEASON, date }, SEASON_CACHE_MS);
+    return fixtures.sort(byKickoff);
+}
