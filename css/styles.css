@@ -540,7 +540,11 @@ input[type='date'] {
   display: flex;
   align-items: flex-end;
   gap: 1rem;
-  margin: -48px 0 1.5rem 1.5rem;
+  margin: 0 0 1.5rem 1.5rem;
+}
+
+.team-profile__crest {
+  margin-top: -48px;
 }
 .team-profile__crest {
   padding: 0.5rem;
@@ -834,8 +838,20 @@ main:focus {
     font-size: 1.5rem;
   }
 
+  /* Logo and league dropdown on one row */
   .site-header {
+    flex-wrap: nowrap;
     padding: 0.75rem 1rem;
+  }
+  .logo {
+    font-size: 1.05rem;
+  }
+  .logo img {
+    width: 28px;
+    height: 28px;
+  }
+  .league-selector select {
+    max-width: 150px;
   }
   .main-nav {
     display: none;
@@ -847,7 +863,6 @@ main:focus {
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-
 
   .bottom-nav {
     position: fixed;
@@ -932,11 +947,12 @@ main:focus {
   }
   .team-profile__header {
     flex-wrap: wrap;
-    margin: -36px 0 1.25rem 1rem;
+    margin: 0 0 1.25rem 1rem;
   }
   .team-profile__crest {
     width: 72px;
     height: 72px;
+    margin-top: -36px;
   }
   .favorite-btn {
     width: 100%;
