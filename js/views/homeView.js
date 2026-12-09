@@ -114,7 +114,7 @@ export async function homeView(root) {
           <div class="section-header">
             <h2>Live now</h2>
             <p class="meta" id="live-meta"></p>
-            <button type="button" id="refresh" class="btn">↻ Refresh</button>
+            <button type="button" id="refresh" class="btn btn--primary">↻ Refresh</button>
           </div>
           <div id="live-list" class="match-grid"></div>
         </section>
